@@ -1,0 +1,39 @@
+<div class="card">
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem;">
+    <div>
+      <h2>Active help requests</h2>
+      <p style="color: var(--muted); margin-top:0;">A fast, simple task board designed for busy students and flexible helpers.</p>
+    </div>
+    <span class="badge">{{ requests.length }} open items</span>
+  </div>
+
+  <div class="grid">
+    <div class="card" *ngFor="let request of requests" style="padding:1rem; border-radius:14px;">
+      <div style="display:flex; justify-content:space-between; gap:1rem; align-items:flex-start;">
+        <div>
+          <div class="badge">{{ request.category }}</div>
+          <h3 style="margin:0.6rem 0 0.4rem;">{{ request.title }}</h3>
+          <p style="margin:0; color: var(--muted);">{{ request.description }}</p>
+        </div>
+        <div style="text-align:right; min-width:110px;">
+          <div style="font-size:1.35rem; font-weight:700;">${{ request.reward }}</div>
+          <div style="color: var(--muted); font-size:0.9rem;">{{ request.status }}</div>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; margin-top:1rem; gap:1rem; align-items:center; flex-wrap:wrap;">
+        <div style="color: var(--muted); font-size:0.92rem;">
+          <div><strong>Location:</strong> {{ request.location }}</div>
+          <div><strong>Posted by:</strong> {{ request.postedBy || 'Anonymous' }}</div>
+          <div *ngIf="request.createdAt"><strong>Created:</strong> {{ request.createdAt | date:'medium' }}</div>
+        </div>
+
+        <button class="btn btn-secondary" *ngIf="request.id && request.status === 'OPEN'" (click)="onAccept(request.id)">
+          Accept Task
+        </button>
+      </div>
+    </div>
+
+    <p *ngIf="requests.length === 0" style="color: var(--muted);">No open requests yet. Be the first to post one.</p>
+  </div>
+</div>

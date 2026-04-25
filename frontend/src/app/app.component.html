@@ -1,0 +1,20 @@
+<header style="background: linear-gradient(135deg, #111827 0%, #1f2937 60%, #ea580c 100%); color:white; padding: 2rem 0 4rem;">
+  <div class="container">
+    <div class="badge" style="background:#fff; color:#c2410c; margin-bottom:1rem;">CampusHelper</div>
+    <h1 style="font-size: clamp(2rem, 5vw, 4rem); margin:0; max-width:800px;">A student mutual-aid platform with Angular, Spring Boot, MongoDB, and a real AI assistant.</h1>
+    <p style="max-width: 760px; color: #e5e7eb; font-size: 1.05rem; line-height: 1.7;">
+      Post quick campus tasks, accept them for small rewards, and ask AI to summarize requests or help write better task descriptions.
+    </p>
+  </div>
+</header>
+
+<main class="container" style="margin-top:-2rem; padding-bottom: 2rem;">
+  <section class="grid" style="grid-template-columns: 1.1fr 0.9fr; align-items:start;">
+    <app-help-request-form (saved)="loadRequests()"></app-help-request-form>
+    <app-ai-assistant></app-ai-assistant>
+  </section>
+
+  <section style="margin-top:1rem;">
+    <app-help-request-list [requests]="requests" [onAccept]="acceptRequest"></app-help-request-list>
+  </section>
+</main>

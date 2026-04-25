@@ -1,0 +1,20 @@
+<div class="card">
+  <h2>CampusHelper AI assistant</h2>
+  <p style="color: var(--muted); margin-top:0;">Ask the system to summarize requests, recommend which one to accept, or rewrite a request so it is clearer.</p>
+
+  <div class="field">
+    <label>Your question</label>
+    <textarea rows="4" [(ngModel)]="question" placeholder="Ask about the request board or get writing help for a new request"></textarea>
+  </div>
+
+  <div style="margin-top: 1rem; display:flex; justify-content:flex-end;">
+    <button class="btn btn-primary" (click)="askAi()" [disabled]="loading">
+      {{ loading ? 'Thinking...' : 'Ask AI' }}
+    </button>
+  </div>
+
+  <div *ngIf="answer" class="card" style="margin-top: 1rem; background:#fffbeb; border-color:#fed7aa;">
+    <strong>AI response</strong>
+    <p style="white-space: pre-wrap; margin-bottom:0;">{{ answer }}</p>
+  </div>
+</div>

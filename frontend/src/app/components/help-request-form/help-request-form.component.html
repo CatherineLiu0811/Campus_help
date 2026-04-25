@@ -1,0 +1,48 @@
+<div class="card">
+  <h2>Post a help request</h2>
+  <p style="color: var(--muted); margin-top: 0;">Students can request package pickup, cafeteria delivery, study-seat holding, and other small campus favors.</p>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+    <div class="field" style="grid-column: 1 / -1;">
+      <label>Title</label>
+      <input type="text" formControlName="title" placeholder="Pick up my package from the mail room" />
+    </div>
+
+    <div class="field" style="grid-column: 1 / -1;">
+      <label>Description</label>
+      <textarea rows="4" formControlName="description" placeholder="Please pick it up before 6 PM. Building A reception desk."></textarea>
+    </div>
+
+    <div class="field">
+      <label>Category</label>
+      <select formControlName="category">
+        <option>Errand</option>
+        <option>Food</option>
+        <option>Study</option>
+        <option>Delivery</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Location</label>
+      <input type="text" formControlName="location" placeholder="Library / Dorm / Mail Room" />
+    </div>
+
+    <div class="field">
+      <label>Reward ($)</label>
+      <input type="number" formControlName="reward" min="1" />
+    </div>
+
+    <div class="field">
+      <label>Posted by</label>
+      <input type="text" formControlName="postedBy" placeholder="Your name" />
+    </div>
+
+    <div style="grid-column: 1 / -1; display:flex; justify-content:flex-end;">
+      <button class="btn btn-primary" type="submit" [disabled]="submitting">
+        {{ submitting ? 'Posting...' : 'Post Request' }}
+      </button>
+    </div>
+  </form>
+</div>
